@@ -1,0 +1,338 @@
+
+/* ==============================
+   Counter Button
+================================ */
+
+.counter {
+  font-size: 16px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.counter:hover {
+  border-color: var(--accent-border);
+}
+
+.counter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   Hero Section
+================================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.hero .base,
+.hero .framework,
+.hero .vite {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.hero .base {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 170px;
+  height: auto;
+}
+
+.hero .framework,
+.hero .vite {
+  position: absolute;
+  display: block;
+  width: auto;
+}
+
+.hero .framework {
+  z-index: 1;
+  top: 34px;
+  height: 28px;
+  transform:
+    perspective(2000px)
+    rotateZ(300deg)
+    rotateX(44deg)
+    rotateY(39deg)
+    scale(1.4);
+}
+
+.hero .vite {
+  z-index: 0;
+  top: 107px;
+  height: 26px;
+  transform:
+    perspective(2000px)
+    rotateZ(300deg)
+    rotateX(40deg)
+    rotateY(39deg)
+    scale(0.8);
+}
+
+/* ==============================
+   Center Section
+================================ */
+
+#center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex-grow: 1;
+  width: 100%;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+#center h1,
+#center h2,
+#center p {
+  margin-top: 0;
+}
+
+#center p {
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   Next Steps Section
+================================ */
+
+#next-steps {
+  display: flex;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+#next-steps > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+#next-steps .icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 16px;
+}
+
+/* ==============================
+   Documentation Section
+================================ */
+
+#docs {
+  border-right: 1px solid var(--border);
+}
+
+/* ==============================
+   Next Steps Links
+================================ */
+
+#next-steps ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+}
+
+#next-steps ul li {
+  margin: 0;
+}
+
+#next-steps ul .logo {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+#next-steps ul a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  color: var(--text-h);
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 6px;
+  background: var(--social-bg);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#next-steps ul a:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+#next-steps ul a .button-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Spacer
+================================ */
+
+#spacer {
+  height: 88px;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Tick Decorations
+================================ */
+
+.ticks {
+  position: relative;
+  width: 100%;
+}
+
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  top: -4.5px;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+}
+
+.ticks::before {
+  left: 0;
+  border-left-color: var(--border);
+}
+
+.ticks::after {
+  right: 0;
+  border-right-color: var(--border);
+}
+
+/* ==============================
+   Tablet Responsive
+================================ */
+
+@media (max-width: 1024px) {
+  #center {
+    padding: 32px 20px 24px;
+    gap: 18px;
+  }
+
+  #next-steps {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  #next-steps > div {
+    padding: 24px 20px;
+  }
+
+  #next-steps .icon {
+    margin: 0 auto 16px;
+  }
+
+  #docs {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #next-steps ul {
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  #spacer {
+    height: 48px;
+  }
+}
+
+/* ==============================
+   Mobile Responsive
+================================ */
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 28px 16px;
+  }
+
+  .hero .base {
+    width: 140px;
+  }
+
+  .hero .framework {
+    top: 28px;
+    height: 23px;
+  }
+
+  .hero .vite {
+    top: 88px;
+    height: 22px;
+  }
+
+  #center {
+    padding: 28px 16px;
+    gap: 16px;
+  }
+
+  #center h1 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  #center p {
+    font-size: 14px;
+  }
+
+  #next-steps > div {
+    padding: 24px 16px;
+  }
+
+  #next-steps ul {
+    gap: 10px;
+  }
+
+  #next-steps ul li {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+  }
+
+  #next-steps ul a {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+  #spacer {
+    height: 36px;
+  }
+}
